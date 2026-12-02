@@ -1,4 +1,16 @@
 import streamlit as st
-st.title("Centro de control ferroviario con IA")
-st.write("Hola, soy Caira Reyes Patiño")
-st.write("Mi proyecto está en marcha")
+import pandas as pd
+from datos.datos import cargar_trenes
+from agentes.agentes import analizar_trenes
+from monitorizacion.monitorizacion import revisar_tren
+
+st.title("Centro de control ferroviario")
+st.subheader("Monitoreo de trenes en tiempo real")
+
+df = cargar_trenes()
+df = analizar_trenes(df)
+
+st.dataframe(df)
+
+for _, tren in df.iterrows():
+    revisar_tren(tren)
