@@ -1,5 +1,13 @@
-print("🚆 Centro de control ferroviario con IA agentica")
-print("Red: Ferroviaria Española")
+from datos.datos import cargar_trenes
+from agentes.agentes import analizar_trenes
+from monitorizacion.monitorizacion import revisar_tren
+
+print("Centro de control ferroviario")
+print("Red Ferroviaria Española")
 print("Estado: Activo")
-print("Agentes: 5 activos")
-print("Monitorizacion: OK")
+
+df = cargar_trenes()
+df = analizar_trenes(df)
+
+print(df)
+print("Monitorización: OK")
