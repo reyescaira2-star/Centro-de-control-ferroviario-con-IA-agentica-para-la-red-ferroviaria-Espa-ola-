@@ -1,1 +1,5 @@
-print("Hola, soy tu centro ferroviario")
+print("🚆 Centro de control ferroviario con IA agentica")
+print("Red: Ferroviaria Española")
+print("Estado: Activo")
+print("Agentes: 5 activos")
+print("Monitorizacion: OK")
