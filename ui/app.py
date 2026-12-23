@@ -4,7 +4,7 @@ import time
 
 # Permite importar datos/, agentes/, rag/ y monitorizacion/ aunque la app
 # se ejecute desde la carpeta ui/ (streamlit run ui/app.py)
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 import pandas as pd
