@@ -1,9 +1,13 @@
 # Agente que analiza los retrasos y responde preguntas en lenguaje natural.
 # No usa APIs de pago: funciona con reglas, estadística sencilla y el RAG de protocolos.
 from rag.rag import buscar_protocolo, normalizar
+from config import CONFIG
 
-UMBRAL_RETRASO = 5      # más de 5 min se considera retraso
-UMBRAL_ANOMALIA = 15    # desde 15 min el retraso es anómalo
+# Los umbrales se leen de config.json
+UMBRAL_RETRASO = CONFIG["umbral_retraso_min"]       # más de 5 min se considera retraso
+UMBRAL_ANOMALIA = CONFIG["umbral_anomalia_min"]     # desde 15 min el retraso es anómalo
+Z_MAXIMA = CONFIG["puntuacion_z_maxima"]
+LARGO_MAXIMO = CONFIG["largo_maximo_pregunta"]
 GUARDRAIL = "Guardrail activo:"
 
 # Acciones que el agente NO puede hacer (solo informa, no controla la red)
@@ -25,7 +29,7 @@ def analizar_trenes(df):
         df["puntuacion_z"] = ((df["retraso_min"] - media) / desviacion).round(2)
     else:
         df["puntuacion_z"] = 0.0
-    df["anomalia"] = (df["retraso_min"] >= UMBRAL_ANOMALIA) | (df["puntuacion_z"] > 2)
+    df["anomalia"] = (df["retraso_min"] >= UMBRAL_ANOMALIA) | (df["puntuacion_z"] > Z_MAXIMA)
 
     niveles = []
     for r in df["retraso_min"]:
@@ -47,8 +51,8 @@ def responder(pregunta, datos):
     """Responde una pregunta sobre los trenes. 'datos' es el DataFrame ya analizado."""
     if not pregunta or not pregunta.strip():
         return f"{GUARDRAIL} escribe una pregunta sobre los trenes."
-    if len(pregunta) > 300:
-        return f"{GUARDRAIL} la pregunta es muy larga. Escríbela en menos de 300 caracteres."
+    if len(pregunta) > LARGO_MAXIMO:
+        return f"{GUARDRAIL} la pregunta es muy larga. Escríbela en menos de {LARGO_MAXIMO} caracteres."
 
     p = normalizar(pregunta)
     protocolo = buscar_protocolo(pregunta)
