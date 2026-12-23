@@ -5,7 +5,7 @@
   "customizations": {
     "codespaces": {
       "openFiles": [
-        "README.md",
+        "Readme.md",
         "ui/app.py"
       ]
     },
