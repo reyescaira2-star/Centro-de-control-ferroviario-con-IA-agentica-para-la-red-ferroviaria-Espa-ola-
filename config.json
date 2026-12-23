@@ -1,0 +1,12 @@
+{
+  "umbral_retraso_min": 5,
+  "umbral_anomalia_min": 15,
+  "puntuacion_z_maxima": 2,
+  "temperatura_maxima_c": 80,
+  "velocidad_maxima_kmh": {
+    "AVE": 310,
+    "ALVIA": 250,
+    "Cercanías": 140
+  },
+  "largo_maximo_pregunta": 300
+}
