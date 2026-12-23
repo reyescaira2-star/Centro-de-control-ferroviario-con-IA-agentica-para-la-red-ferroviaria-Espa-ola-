@@ -1,0 +1,13 @@
+id,tipo,ruta,hora_salida,retraso_min,estado,velocidad_kmh,temperatura_c
+AVE-101,AVE,Madrid - Barcelona,07:00,5,A tiempo,298,62
+AVE-102,AVE,Madrid - Valencia,07:30,25,Retraso,240,71
+AVE-103,AVE,Madrid - Sevilla,08:00,0,A tiempo,295,60
+AVE-104,AVE,Barcelona - Sevilla,08:15,40,Incidencia,0,85
+AVE-105,AVE,Valencia - Madrid,08:30,10,A tiempo,285,64
+ALVIA-201,ALVIA,Madrid - Santander,09:00,3,A tiempo,230,58
+ALVIA-202,ALVIA,Madrid - Gijón,09:20,18,Retraso,200,66
+C-301,Cercanías,Madrid Atocha - Alcalá de Henares,07:05,2,A tiempo,110,55
+C-302,Cercanías,Madrid Chamartín - Aeropuerto T4,07:10,,A tiempo,115,57
+C-303,Cercanías,Madrid Atocha - Guadalajara,07:20,7,A tiempo,145,59
+C-303,Cercanías,Madrid Atocha - Guadalajara,07:20,7,A tiempo,145,59
+C-304,Cercanías,Madrid Príncipe Pío - Villalba,07:40,-3,A tiempo,100,54
