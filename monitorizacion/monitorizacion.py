@@ -1,8 +1,10 @@
 # Monitorización: alertas de cada tren y métricas del sistema.
+from config import CONFIG
 
-# Velocidad máxima de referencia por tipo de tren (km/h)
-VELOCIDAD_MAXIMA = {"AVE": 310, "ALVIA": 250, "Cercanías": 140}
-TEMPERATURA_MAXIMA = 80  # grados centígrados
+# Los límites se leen de config.json
+VELOCIDAD_MAXIMA = CONFIG["velocidad_maxima_kmh"]     # km/h por tipo de tren
+TEMPERATURA_MAXIMA = CONFIG["temperatura_maxima_c"]   # grados centígrados
+UMBRAL_PUNTUAL = CONFIG["umbral_retraso_min"]
 
 
 def revisar_tren(velocidad, temperatura, velocidad_maxima=310):
@@ -30,7 +32,7 @@ def revisar_todos(df):
 def metricas_sistema(df):
     """Calcula las métricas que se muestran en el panel."""
     total = len(df)
-    a_tiempo = int((df["retraso_min"] <= 5).sum())  # hasta 5 min cuenta como puntual
+    a_tiempo = int((df["retraso_min"] <= UMBRAL_PUNTUAL).sum())  # hasta 5 min cuenta como puntual
     return {
         "trenes": total,
         "puntualidad_%": round(a_tiempo / total * 100, 1) if total else 0,
